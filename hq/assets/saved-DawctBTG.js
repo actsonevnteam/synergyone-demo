@@ -1,0 +1,1 @@
+import{s as a,m as o,t as i}from"./index-CxoGjQ-r.js";function m(r,t){if(!r.batch)throw r.error?r.error:new Error(r.issues.map(s=>a(s)).join(" ")||o("Chưa lưu được."));i.undo(t,r.batch)}export{m as t};
