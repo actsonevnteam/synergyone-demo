@@ -47,7 +47,7 @@ SynergyOne <span>AdsOS</span></a><nav><a href="#intro">Phạm vi demo</a>
 <a href="#part29">Sáu kịch bản thử</a>
 <a href="#part30">Quy ước dữ liệu</a>
 <a href="#part31">Điều kiện chuyển sang vận hành</a></nav></aside><main><section id="intro"><h1>SynergyOne AdsOS</h1>
-<p>Sổ tay chức năng · Bản demo 0.5 · 21/12/2026</p>
+<p>Sổ tay chức năng · Bản demo 0.6 · 21/12/2026</p>
 <p>AdsOS giúp EC trả lời ba câu hỏi mỗi ngày. Shop nào cần xử lý trước? Có nên thay đổi ngân sách và thay đổi bao nhiêu? Sản phẩm nào cần thêm video để duy trì doanh số?</p>
 <p><strong>Phạm vi</strong> gồm BBIA và hince trên Shopee, TikTok Shop và Lazada. Bản mẫu có 6 shop, 18 chiến dịch, 6 SKU chạy Ads và 24 tháng từ 01/2025 đến 21/12/2026. Hồ sơ của 67 dòng sản phẩm, 487 mã màu, chiến dịch, ưu đãi và target lấy từ bộ dữ liệu mẫu của SynergyOne HQ. Số bán và số quảng cáo do ứng dụng tạo để kiểm tra hành vi. Mã SKU chạy Ads và Video ID chỉ dùng cho demo.</p>
 <p><strong>Bắt đầu thử</strong> Hồ sơ mới mở bằng tiếng Anh. Trình duyệt đã chọn ngôn ngữ sẽ giữ lựa chọn đó. Bấm nút EN trên thanh trên cùng tới khi hiện VI (mỗi lần bấm đổi EN → KO → VI) để theo hướng dẫn. Mở <strong>Sample data → Test scenarios</strong> (Dữ liệu mẫu ở chân trang → Kịch bản thử) bằng tài khoản EC. Bấm một dòng để vào đúng màn hình. Dấu kiểm dựa trên kết quả lưu trong trình duyệt. Đổi vai bằng Dữ liệu mẫu và dùng ⌘K hoặc Ctrl+K để tìm lại mã phiếu, brief hoặc Video ID. Mở cùng một tệp, cùng hồ sơ trình duyệt trong cả lượt thử. Chuông Thông báo trên thanh trên cùng gom việc mới và phiếu chờ duyệt. Hướng dẫn trong nhóm Hệ thống của thanh bên mở lại sổ tay này.</p>
@@ -207,10 +207,10 @@ SynergyOne <span>AdsOS</span></a><nav><a href="#intro">Phạm vi demo</a>
 </section>
 <section id="hq"><header><div><h2>19 · Kết nối HQ</h2><small>Q05, Q08, Q12</small></div><a class="pill" href="../index.html#hq">Mở trang ↗</a></header>
 <p><strong>Mục tiêu</strong> Nhận việc từ HQ, trả kết quả và kiểm tra số nào đang đi giữa hai ứng dụng.</p>
-<p><strong>Việc HQ giao</strong> Danh sách việc quảng cáo của các chiến dịch HQ kèm số lượng và hạn. Bấm một việc để nhận, báo vướng hoặc báo xong. Báo vướng phải ghi lý do, báo xong phải ghi kết quả và số lượng đã làm. Khi HQ sửa việc, câu trả lời cho bản cũ không còn hiệu lực và việc quay về trạng thái mới.</p>
+<p><strong>Việc HQ giao</strong> Danh sách việc quảng cáo của các chiến dịch HQ kèm số lượng và hạn. Bấm một việc để nhận, báo vướng hoặc báo xong. Báo vướng phải ghi lý do, báo xong phải ghi kết quả và số lượng đã làm. Khi HQ sửa việc, câu trả lời cho bản cũ không còn hiệu lực. Dòng việc ghi rõ ô nào vừa đổi, bấm <strong>Đã đọc</strong> để HQ biết đã nắm bản mới.</p>
 <p><strong>Số gửi HQ</strong> Paid GMV và chi phí Ads theo ngày của từng thương hiệu. Mỗi dòng có một khóa cố định để gửi lại nhiều lần không bị cộng đôi. Ngày hôm nay còn thay đổi nên chưa chốt.</p>
 <p><strong>Dữ liệu nối</strong> Bảng liệt kê từng luồng, địa chỉ API, nơi dùng và số dòng. Bên dưới là phần nào do HQ quyết định, phần nào do AdsOS quyết định và những điểm HQ còn cần bổ sung.</p>
-<p><strong>Khi vận hành</strong> Bản demo dùng dữ liệu mẫu chụp từ máy chủ HQ. Kết nối thật cần máy chủ AdsOS bằng Rust giữ khóa truy cập và gọi HQ. Khóa không được đặt trong trình duyệt.</p>
+<p><strong>Khi vận hành</strong> Bản demo dùng dữ liệu mẫu chụp từ máy chủ HQ. Khi mở app qua máy chủ AdsOS, số lấy trực tiếp từ HQ mỗi phút và chân trang hiện giờ nhận gần nhất. HQ thay đổi thì chân trang hiện nút tải lại. HQ tạm mất kết nối thì app dùng bản gần nhất, câu trả lời hiện <strong>Chờ gửi HQ</strong> và tự gửi lại sau. Khóa HQ nằm ở máy chủ, không có trong trình duyệt.</p>
 <p><strong>Nghiệm thu</strong> Mở VC-0052, đọc lý do vướng, chuyển sang đang làm. Số việc trên thanh bên và trong Việc cần xử lý giảm theo.</p>
 </section>
 <h3>Hệ thống</h3>
