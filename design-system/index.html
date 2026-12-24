@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi" data-brand="pro" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SynergyOne Studio Design System 2.2</title>
+  <link rel="stylesheet" href="./css/fonts.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/tokens.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/pro.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/hq.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/adsos.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/crm.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/hros.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/affos.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/livos.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/brands/skyinventory.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/reset.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/shell.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/components.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/charts.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/calendar.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/patterns.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/agent.css?v=2.2.0" />
+  <link rel="stylesheet" href="./showcase/showcase.css?v=2.2.0" />
+</head>
+<body>
+  <div id="scApp" class="ds-app">
+    <header class="ds-topbar" role="banner">
+      <div class="ds-brand">
+        <button id="scMenuBtn" type="button" class="ds-menu-btn" aria-expanded="false" aria-controls="scSidebar" aria-label="Mở menu" title="Mở menu"></button>
+        <button id="scWordmark" type="button" class="ds-wordmark" title="SynergyOne Studio Design System 2.2">
+          <img id="scLogo" class="ds-wordmark-logo" src="./assets/marks/apps/pro.svg" alt="" />
+          <span class="ds-wordmark-name">SynergyOne</span>
+          <span class="ds-app-badge">DS 2.2</span>
+        </button>
+        <button id="scFoldBtn" type="button" class="ds-fold-btn" aria-expanded="true" aria-label="Thu gọn thanh bên" title="Thu gọn thanh bên">
+          <span class="ds-fold-icon" aria-hidden="true"></span>
+          <img id="scFoldLogo" class="ds-fold-logo" src="./assets/marks/apps/pro.svg" alt="" />
+        </button>
+      </div>
+
+      <button id="scFinder" type="button" class="ds-finder" aria-label="Tìm kiếm">
+        <span id="scFinderChip" class="ds-finder-chip">Tổng quan 2.2</span>
+        <span id="scFinderIcon" class="ds-finder-icon" aria-hidden="true"></span>
+        <span id="scFinderPh" class="ds-finder-placeholder">Tìm quy tắc header, biểu đồ, lịch, token…</span>
+        <kbd class="ds-finder-kbd">⌘ K</kbd>
+        <span id="scFinderGo" class="ds-finder-go" aria-hidden="true"></span>
+      </button>
+
+      <div class="ds-utilities">
+        <div id="scBrandSeg" class="ds-seg sc-brand-seg" role="group" aria-label="Chọn app xem thử"></div>
+        <button id="scLangBtn" type="button" class="ds-tool-btn ds-lang-btn" title="Ngôn ngữ">VI</button>
+        <button id="scThemeBtn" type="button" class="ds-tool-btn ds-theme" title="Chuyển sang giao diện tối"></button>
+      </div>
+    </header>
+
+    <div id="scScrim" class="ds-scrim" aria-hidden="true"></div>
+
+    <aside id="scSidebar" class="ds-sidebar" aria-label="Mục lục Design System">
+      <nav id="scNavScroll" class="ds-nav-scroll"></nav>
+      <nav id="scNavSystem" class="ds-nav-system" aria-label="Công cụ tham chiếu"></nav>
+    </aside>
+
+    <main id="scMain" class="ds-main" tabindex="-1">
+      <div id="scStage" class="ds-stage"></div>
+    </main>
+
+    <footer class="ds-footer" role="contentinfo">
+      <div class="ds-footer-start">
+        <span class="ds-status-dot" aria-hidden="true"></span>
+        <span class="ds-foot-wide">Studio Design System</span>
+        <span class="ds-foot-wide" aria-hidden="true">·</span>
+        <span id="scFootSample">Dữ liệu mẫu</span>
+        <span aria-hidden="true">·</span>
+        <span id="scFootBrand">ProOS · 220°</span>
+      </div>
+      <div class="ds-footer-copy">Copyright © 2026 ActsOne Vietnam Co., Ltd. All rights reserved.</div>
+      <div class="ds-footer-end">
+        <span class="ds-foot-wide">11 Spec Chapters</span>
+        <span class="ds-foot-wide" aria-hidden="true">·</span>
+        <span>v2.2.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="scSearchDialog" class="ds-dialog" aria-labelledby="scSearchTitle"></dialog>
+  <dialog id="scDemoDialog" class="ds-dialog" aria-labelledby="scDemoTitle"></dialog>
+  <dialog id="scDrawerDialog" class="ds-dialog ds-dialog--drawer" aria-labelledby="scDrawerTitle"></dialog>
+  <div id="scToastSlot" aria-live="polite"></div>
+
+  <script src="./showcase/tokens-data.js?v=2.2.0"></script>
+  <script src="./showcase/showcase.js?v=2.2.0"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* SynergyOne Studio Design System 2.0 — Reset, Typography, Focus & Auto-Hide Scrollbar */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.is-scrolling {
+  scrollbar-color: var(--ds-scrollbar-thumb) transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--ds-desk);
+  color: var(--ds-ink);
+  font: 400 var(--ds-text-base) / var(--ds-leading-base) var(--ds-font-body);
+  letter-spacing: -0.008em;
+  accent-color: var(--ds-accent);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang='ko'] {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--ds-accent-deep);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Canonical Typography */
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1, .ds-h1 {
+  font-size: clamp(25px, 2.2vw, 32px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  color: var(--ds-ink);
+}
+
+.ds-h1--period {
+  font-size: clamp(25px, 2.2vw, 36px);
+  font-weight: 540;
+  line-height: 1.16;
+  letter-spacing: -0.048em;
+}
+
+html[lang='ko'] h1,
+html[lang='ko'] .ds-h1--period {
+  letter-spacing: -0.025em;
+}
+
+h2, .ds-h2 {
+  font-size: 15px;
+  font-weight: 580;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+}
+
+h3, .ds-h3 {
+  font-size: 13.5px;
+  font-weight: 580;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ds-ink);
+}
+
+p {
+  color: var(--ds-ink-2);
+  line-height: 1.6;
+}
+
+small, .ds-meta {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ds-ink-3);
+}
+
+strong, b {
+  font-weight: 580;
+}
+
+code, kbd, pre, .ds-mono {
+  font-family: var(--ds-font-mono);
+}
+
+.ds-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility Helpers */
+.ds-sr-only,
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.ds-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* Canonical Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+
+/* Inside clipped regions (sidebar, bento, tables, popovers), inset focus ring */
+.ds-sidebar :focus-visible,
+.ds-bento :focus-visible,
+.ds-table-scroll :focus-visible,
+.ds-notif-list :focus-visible,
+.ds-agent-panel :focus-visible,
+.ds-seg :focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: -2px;
+}
+
+/* Reduced Motion Contract */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 555px) {
+  h1, .ds-h1 {
+    font-size: 25px;
+  }
+}

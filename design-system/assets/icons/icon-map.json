@@ -1,0 +1,61 @@
+{
+  "library": "lucide-react",
+  "license": "ISC (see Lucide-LICENSE.txt)",
+  "defaultStrokeWidth": 1.75,
+  "roles": {
+    "header": {
+      "menu": { "icon": "Menu", "sizePx": 17 },
+      "sidebarToggle": { "icon": "PanelLeft", "sizePx": 17 },
+      "search": { "icon": "Search", "sizePx": 16 },
+      "searchSubmit": { "icon": "ArrowUp", "sizePx": 18 },
+      "notifications": { "icon": "Bell", "sizePx": 15 },
+      "themeDark": { "icon": "Moon", "sizePx": 15 },
+      "themeLight": { "icon": "Sun", "sizePx": 15 }
+    },
+    "sidebar": {
+      "overview": { "icon": "LayoutDashboard", "sizePx": 17 },
+      "actionItems": { "icon": "Inbox", "sizePx": 17 },
+      "calendar": { "icon": "Calendar", "sizePx": 17 },
+      "controlCenter": { "icon": "SlidersHorizontal", "sizePx": 17 },
+      "agent": { "asset": "assets/mascot/mr-one.png", "sizePx": 24, "note": "Always use AI Agent mascot mark, never a generic bot icon" },
+      "manual": { "icon": "BookOpen", "sizePx": 17, "externalSuffix": "ArrowUpRight" },
+      "userSwitcher": { "icon": "ChevronsUpDown", "sizePx": 14 }
+    },
+    "filtersAndControls": {
+      "filterToggle": { "icon": "SlidersHorizontal", "sizePx": 14, "strokeWidth": 1.65 },
+      "clearFilters": { "icon": "RotateCcw", "sizePx": 13 },
+      "selectChevron": { "icon": "ChevronDown", "sizePx": 14 },
+      "export": { "icon": "Download", "sizePx": 15 },
+      "close": { "icon": "X", "sizePx": 16 },
+      "prev": { "icon": "ChevronLeft", "sizePx": 16 },
+      "next": { "icon": "ChevronRight", "sizePx": 16 }
+    },
+    "kpiAndFeedback": {
+      "deltaUp": { "icon": "ArrowUpRight", "sizePx": 13, "strokeWidth": 2.1 },
+      "deltaDown": { "icon": "ArrowDownRight", "sizePx": 13, "strokeWidth": 2.1 },
+      "toastInfo": { "icon": "Check", "sizePx": 16 },
+      "toastError": { "icon": "AlertCircle", "sizePx": 16 },
+      "emptyNoData": { "icon": "Inbox", "sizePx": 24 },
+      "emptyNoMatch": { "icon": "SearchX", "sizePx": 24 },
+      "emptyDenied": { "icon": "Lock", "sizePx": 24 },
+      "footerSaved": { "icon": "MonitorCheck", "sizePx": 13 },
+      "footerUnsaved": { "icon": "AlertCircle", "sizePx": 13 }
+    },
+    "aiAgent": {
+      "newChat": { "icon": "SquarePen", "sizePx": 16 },
+      "history": { "icon": "History", "sizePx": 16 },
+      "context": { "icon": "PanelRight", "sizePx": 16 },
+      "expand": { "icon": "Maximize2", "sizePx": 16 },
+      "collapse": { "icon": "Minimize2", "sizePx": 16 },
+      "export": { "icon": "Download", "sizePx": 16 },
+      "close": { "icon": "X", "sizePx": 16 },
+      "attach": { "icon": "Paperclip", "sizePx": 15 },
+      "commands": { "icon": "Command", "sizePx": 15 },
+      "send": { "icon": "ArrowUp", "sizePx": 16 },
+      "stop": { "icon": "Square", "sizePx": 13 },
+      "copy": { "icon": "Copy", "sizePx": 14 },
+      "retry": { "icon": "RotateCcw", "sizePx": 14 },
+      "manualGate": { "icon": "ShieldCheck", "sizePx": 16 }
+    }
+  }
+}

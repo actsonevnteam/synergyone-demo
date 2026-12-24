@@ -1,0 +1,559 @@
+/* SynergyOne Studio Design System 2.0 — AI Agent Launcher, Side Panel & Fullscreen 3-Column Spec */
+
+/* ===========================
+ * HEADER LAUNCHER PILL (PRO Canonical)
+ * =========================== */
+.ds-agent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--ds-tool-size);
+  padding: 0 14px 0 6px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-paper);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-floating);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex: none;
+  transition: background var(--ds-duration-fast) var(--ds-ease),
+              box-shadow var(--ds-duration-fast) var(--ds-ease),
+              color var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-agent-btn:hover:not(:disabled) {
+  background: var(--ds-paper-soft);
+}
+.ds-agent-btn[aria-expanded='true'] {
+  background: var(--ds-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--ds-accent-line);
+  color: var(--ds-accent-deep);
+}
+.ds-agent-btn .ds-mascot {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex: none;
+}
+
+@media (max-width: 1000px) {
+  .ds-agent-btn {
+    width: var(--ds-tool-size);
+    padding: 0;
+    justify-content: center;
+  }
+  .ds-agent-btn .ds-agent-btn-label {
+    display: none;
+  }
+}
+
+/* ===========================
+ * PANEL SHELL (Side Docked >=1440 / Side Overlay <1440 / Fullscreen)
+ * =========================== */
+.ds-agent-panel {
+  position: fixed;
+  z-index: var(--ds-z-agent);
+  top: var(--ds-topbar-h);
+  right: var(--ds-pad);
+  bottom: calc(var(--ds-footer-h) + 8px);
+  width: min(410px, calc(100vw - 2 * var(--ds-pad)));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ds-radius-panel);
+  background: var(--ds-desk);
+  border: 1px solid var(--ds-rule-strong);
+  box-shadow: -15px 0 35px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  container: agent / inline-size;
+  font-size: 13px;
+}
+.ds-agent-panel[hidden] {
+  display: none;
+}
+
+/* Desktop >=1440: Docked 3rd column beside main with 12px seam */
+@media (min-width: 1440px) {
+  .ds-app.has-agent-side {
+    grid-template-columns: var(--ds-sidebar-w) minmax(0, 1fr) calc(var(--ds-agent-side-w) - var(--ds-gap) + var(--ds-agent-seam));
+  }
+  .ds-app.has-agent-side .ds-agent-panel.is-side {
+    position: relative;
+    grid-column: 3;
+    grid-row: 2;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin-left: calc(var(--ds-agent-seam) - var(--ds-gap));
+    margin-bottom: 8px;
+    box-shadow: none;
+    border: 1px solid var(--ds-rule);
+  }
+}
+
+/* Fullscreen mode: covers content column, keeps sidebar interactive on desktop */
+.ds-agent-panel.is-full {
+  position: fixed;
+  top: var(--ds-topbar-h);
+  left: var(--ds-work-left);
+  right: var(--ds-pad);
+  bottom: calc(var(--ds-footer-h) + 8px);
+  width: auto;
+  box-shadow: none;
+  border: 1px solid var(--ds-rule);
+}
+
+@media (max-width: 1000px) {
+  .ds-agent-panel.is-full {
+    left: var(--ds-pad);
+  }
+}
+@media (max-width: 900px) {
+  .ds-agent-panel {
+    bottom: 52px;
+  }
+}
+@media (max-width: 555px) {
+  .ds-agent-panel {
+    left: var(--ds-pad);
+    right: var(--ds-pad);
+    width: auto;
+  }
+}
+@media (max-width: 480px) {
+  .ds-agent-expand {
+    display: none !important;
+  }
+}
+
+/* ===========================
+ * AGENT HEADER BAR (42px) & TRAIL
+ * =========================== */
+.ds-agent-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 6px 10px;
+  background: var(--ds-paper);
+  border-bottom: 1px solid var(--ds-rule);
+  border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0;
+  flex: none;
+}
+.ds-agent-panel.is-side .ds-agent-bar {
+  gap: 2px;
+  padding: 6px 8px;
+}
+
+.ds-agent-bar-mascot {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}
+.ds-agent-panel.is-side .ds-agent-bar-mascot {
+  display: none;
+}
+
+.ds-agent-scope {
+  height: 30px;
+  min-height: 30px;
+  max-width: 160px;
+  padding: 0 28px 0 10px;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-rule);
+  background-color: var(--ds-paper-soft);
+  font-size: 12px;
+}
+
+.ds-agent-power {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-rule-strong);
+  background: var(--ds-paper);
+  color: var(--ds-ink-2);
+  font-size: 11px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.ds-agent-power[aria-pressed='true'] {
+  background: var(--ds-accent-soft);
+  border-color: var(--ds-accent-line);
+  color: var(--ds-accent-deep);
+}
+
+.ds-agent-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-agent-icon-btn);
+  height: var(--ds-agent-icon-btn);
+  border-radius: var(--ds-radius-control);
+  color: var(--ds-ink-2);
+  flex: none;
+}
+.ds-agent-icon svg { width: 16px; height: 16px; }
+.ds-agent-icon:hover:not(:disabled) {
+  background: var(--ds-hover);
+  color: var(--ds-ink);
+}
+.ds-agent-icon[aria-pressed='true'] {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-deep);
+}
+
+.ds-agent-trail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 7px 14px;
+  font-size: 11px;
+  color: var(--ds-ink-3);
+  border-bottom: 1px solid var(--ds-rule);
+  background: var(--ds-paper-soft);
+  flex: none;
+}
+
+/* ===========================
+ * AGENT BODY GRID (3-Column Fullscreen)
+ * =========================== */
+.ds-agent-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ds-agent-panel.is-full .ds-agent-shell {
+  grid-template-columns: 210px minmax(0, 1fr) minmax(215px, 21%);
+}
+.ds-agent-panel.is-full.hide-context .ds-agent-shell {
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+.ds-agent-panel.is-full.hide-context .ds-agent-context {
+  display: none;
+}
+
+.ds-agent-threads {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--ds-paper);
+  border-right: 1px solid var(--ds-rule);
+  overflow: auto;
+  min-height: 0;
+}
+.ds-agent-panel.is-full .ds-agent-threads {
+  display: flex;
+}
+
+.ds-agent-thread-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--ds-radius-item);
+  text-align: left;
+  font-size: 12px;
+  color: var(--ds-ink-2);
+}
+.ds-agent-thread-btn:hover { background: var(--ds-hover); color: var(--ds-ink); }
+.ds-agent-thread-btn[aria-current='true'] {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-deep);
+  font-weight: 560;
+}
+
+.ds-agent-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ds-glow), var(--ds-desk);
+}
+
+.ds-agent-stream {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 14px;
+}
+
+.ds-agent-frame {
+  width: min(820px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Empty State & 4 Quick Commands */
+.ds-agent-zero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+}
+.ds-agent-zero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-accent-deep);
+}
+.ds-agent-zero-brand img { width: 32px; height: 32px; }
+.ds-agent-zero h2 {
+  font-size: clamp(22px, 2.6cqw, 36px);
+  font-weight: 520;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+}
+.ds-agent-prompts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.ds-agent-panel.is-full .ds-agent-prompts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ds-agent-prompt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 48px;
+  padding: 12px 13px;
+  border-radius: 15px;
+  border: 1px solid var(--ds-rule);
+  background: var(--ds-paper);
+  box-shadow: var(--ds-shadow);
+  text-align: left;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-agent-prompt-card:hover {
+  border-color: var(--ds-accent-line);
+}
+.ds-agent-prompt-card strong { font-size: 12.5px; color: var(--ds-ink); }
+.ds-agent-prompt-card small { font-size: 11.5px; color: var(--ds-ink-3); }
+
+/* Messages */
+.ds-msg-user {
+  align-self: flex-end;
+  max-width: 86%;
+  padding: 10px 13px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--ds-paper-tint);
+  color: var(--ds-ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ds-msg-assistant {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-paper);
+  border: 1px solid var(--ds-rule);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ds-msg-refs {
+  font-size: 11.5px;
+  color: var(--ds-ink-3);
+  font-family: var(--ds-font-mono);
+}
+.ds-msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Manual OFF Gate */
+.ds-agent-gate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 14px;
+  margin: 0 14px 10px;
+  border-radius: var(--ds-radius-notice);
+  background: var(--ds-paper);
+  border: 1px solid var(--ds-rule);
+  font-size: 12px;
+}
+
+/* Composer (Radius 17, Focus 3px Accent Ring) */
+.ds-agent-compose-wrap {
+  padding: 0 12px 12px;
+  flex: none;
+}
+.ds-agent-compose {
+  width: min(820px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--ds-radius-composer);
+  border: 1px solid var(--ds-rule);
+  background: var(--ds-paper);
+  box-shadow: var(--ds-floating);
+  transition: border-color var(--ds-duration-fast) var(--ds-ease), box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-agent-compose:focus-within {
+  border-color: var(--ds-accent);
+  box-shadow: var(--ds-floating), 0 0 0 3px var(--ds-accent-soft);
+}
+.ds-agent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ds-agent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-deep);
+  font: 500 10.5px/1.3 var(--ds-font-mono);
+}
+.ds-agent-textarea {
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ds-ink);
+  min-height: 44px;
+  max-height: 140px;
+}
+.ds-agent-textarea:focus,
+.ds-agent-textarea:focus-visible {
+  outline: none;
+}
+.ds-agent-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ds-agent-mode {
+  width: auto;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 28px 0 10px;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-rule);
+  background-color: var(--ds-paper-soft);
+  font-size: 11.5px;
+}
+.ds-agent-send {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ds-action-bg);
+  color: var(--ds-action-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ds-agent-send svg { width: 16px; height: 16px; }
+.ds-agent-send:hover:not(:disabled) { background: var(--ds-action-hover); }
+
+/* Right Context Rail & Floating Popovers */
+.ds-agent-context {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: var(--ds-paper);
+  border-left: 1px solid var(--ds-rule);
+  overflow: auto;
+  min-height: 0;
+  font-size: 12px;
+}
+.ds-agent-panel.is-full .ds-agent-context {
+  display: flex;
+}
+.ds-agent-popover {
+  position: absolute;
+  top: 46px;
+  right: 10px;
+  z-index: var(--ds-z-popover);
+  width: min(320px, calc(100% - 20px));
+  max-height: calc(100% - 60px);
+  overflow: auto;
+  padding: 10px;
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-paper);
+  border: 1px solid var(--ds-rule);
+  box-shadow: var(--ds-floating);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ds-agent-popover[hidden] { display: none; }
+
+/* Container Breakpoints for Fullscreen AI Agent */
+@container agent (max-width: 1020px) {
+  .ds-agent-panel.is-full .ds-agent-shell {
+    grid-template-columns: 187px minmax(0, 1fr);
+  }
+  .ds-agent-panel.is-full .ds-agent-context {
+    display: none;
+  }
+  .ds-agent-panel.is-full.show-context-overlay .ds-agent-context {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 100%);
+    z-index: 5;
+    box-shadow: -15px 0 35px rgba(0, 0, 0, 0.22);
+  }
+}
+
+@container agent (max-width: 705px) {
+  .ds-agent-panel.is-full .ds-agent-shell {
+    display: flex;
+    flex-direction: column;
+  }
+  .ds-agent-panel.is-full .ds-agent-threads {
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid var(--ds-rule);
+    padding: 6px;
+    flex: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ds-agent-panel.is-full .ds-agent-thread-btn {
+    width: auto;
+    max-width: 175px;
+    flex: none;
+  }
+  .ds-agent-panel.is-full .ds-agent-bar-mascot {
+    display: none;
+  }
+  .ds-agent-panel.is-full .ds-agent-prompts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

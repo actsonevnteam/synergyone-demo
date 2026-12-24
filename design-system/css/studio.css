@@ -1,0 +1,22 @@
+/* SynergyOne Studio Design System 2.2 — Canonical Cascade Barrel
+ * Import order is strictly locked so responsive and component overrides never conflict.
+ * To use a single brand in a standalone app, import your app's brand CSS instead of all of them.
+ */
+
+@import './fonts.css';
+@import './tokens.css';
+@import './brands/pro.css';
+@import './brands/hq.css';
+@import './brands/adsos.css';
+@import './brands/crm.css';
+@import './brands/hros.css';
+@import './brands/affos.css';
+@import './brands/livos.css';
+@import './brands/skyinventory.css';
+@import './reset.css';
+@import './shell.css';
+@import './components.css';
+@import './charts.css';
+@import './calendar.css';
+@import './patterns.css';
+@import './agent.css';

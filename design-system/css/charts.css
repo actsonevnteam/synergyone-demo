@@ -1,0 +1,424 @@
+/* SynergyOne Studio Design System 2.1 — Data Panels, Metric Strips & Data Visualization (Charts)
+ * Distilled from AdsOS (analytics.css), HQ (analysis.css), PRO (studioReport.css, information.css), CRM (dashboard.jsx).
+ */
+
+/* ===========================
+ * 1. INFO PANEL, SECTION HEADER & INFO ROW (PRO/HQ Canonical)
+ * =========================== */
+.ds-info-panel {
+  background: var(--ds-paper);
+  border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-shadow);
+  padding: var(--ds-section-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-section-gap);
+  min-width: 0;
+}
+
+.ds-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  flex-wrap: wrap;
+}
+.ds-section-head h2,
+.ds-section-head .ds-section-title {
+  font-size: 15px;
+  font-weight: 580;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+}
+.ds-section-meta {
+  font-size: 11.5px;
+  color: var(--ds-ink-3);
+}
+.ds-section-action {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ds-section-line);
+  font-size: 12px;
+  min-width: 0;
+}
+.ds-info-row:first-child { border-top: 0; padding-top: 0; }
+.ds-info-row > span { color: var(--ds-ink-2); font-size: 11.5px; }
+.ds-info-row > strong { color: var(--ds-ink); font-weight: 560; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ===========================
+ * 2. CHART LEGENDS & TOOLTIPS
+ * =========================== */
+.ds-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  font-size: 11.5px;
+  color: var(--ds-ink-2);
+}
+.ds-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ds-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.ds-legend-dash {
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed var(--ds-chart-compare);
+  flex: none;
+}
+
+.ds-chart-tip {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  min-width: 136px;
+  padding: 8px 11px;
+  border-radius: var(--ds-radius-item);
+  background: var(--ds-paper);
+  border: 1px solid var(--ds-rule);
+  box-shadow: var(--ds-floating);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ds-chart-tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ===========================
+ * 3. LINE / AREA TREND CHART (CRM / AdsOS Canonical)
+ * =========================== */
+.ds-trend-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+}
+.ds-trend-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ds-trend-svg text {
+  fill: var(--ds-ink-3);
+  font-size: 10.5px;
+  font-family: var(--ds-font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===========================
+ * 4. STACKED / GROUPED COLUMN CHART (AdsOS / PRO Canonical)
+ * =========================== */
+.ds-stack-grid {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 164px;
+  margin: 14px 4px 28px 42px;
+  border-bottom: 1px solid var(--ds-rule);
+}
+.ds-stack-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--ds-rule);
+  pointer-events: none;
+}
+.ds-stack-guide > span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -7px;
+  font-size: 10px;
+  color: var(--ds-ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ds-stack-col {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 1;
+  border-radius: 4px;
+}
+.ds-stack-seg {
+  width: 78%;
+  max-width: 28px;
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-stack-seg:last-of-type {
+  border-radius: 4px 4px 0 0;
+}
+.ds-stack-axis {
+  position: absolute;
+  top: calc(100% + 6px);
+  font-size: 10.5px;
+  color: var(--ds-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.ds-stack-col:hover .ds-stack-axis,
+.ds-stack-col[aria-pressed='true'] .ds-stack-axis {
+  color: var(--ds-accent-deep);
+  font-weight: 600;
+}
+.ds-stack-grid:has(.ds-stack-col[aria-pressed='true']) .ds-stack-col:not([aria-pressed='true']) .ds-stack-seg {
+  opacity: 0.38;
+}
+
+/* ===========================
+ * 5. DONUT SHARE CHART + INTERACTIVE LEGEND (AdsOS / PRO / CRM)
+ * =========================== */
+.ds-mix {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.ds-donut {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.ds-donut svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ds-donut-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  gap: 2px;
+}
+.ds-donut-center strong {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-ink);
+}
+.ds-donut-center small {
+  font-size: 10.5px;
+  color: var(--ds-ink-3);
+}
+
+.ds-slice-list {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ds-slice-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 8px;
+  border-radius: 9px;
+  font-size: 12px;
+  text-align: left;
+  color: var(--ds-ink);
+  transition: background var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-slice-btn + .ds-slice-btn {
+  border-top: 1px solid var(--ds-rule);
+}
+.ds-slice-btn:hover { background: var(--ds-hover); }
+.ds-slice-btn[aria-pressed='true'] {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-deep);
+}
+.ds-slice-val {
+  margin-left: auto;
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+}
+.ds-slice-pct {
+  min-width: 38px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--ds-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===========================
+ * 6. HORIZONTAL RANKED BARS + BENCHMARK LINE (AdsOS Canonical)
+ * =========================== */
+.ds-perf-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ds-perf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12px;
+}
+.ds-perf-val {
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-ink);
+}
+.ds-bar-track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--ds-paper-soft);
+}
+.ds-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.ds-benchmark-mark {
+  position: absolute;
+  top: -4px;
+  height: 17px;
+  border-left: 1.5px dashed var(--ds-ink-2);
+  pointer-events: none;
+}
+.ds-benchmark-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ds-ink-2);
+}
+.ds-benchmark-key i {
+  display: inline-block;
+  height: 12px;
+  border-left: 1.5px dashed var(--ds-ink-2);
+}
+
+/* ===========================
+ * 7. BRAND / CHANNEL PROPORTIONAL SHARE STRIP (AdsOS / HQ)
+ * =========================== */
+.ds-share-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ds-share-bar {
+  flex: 1 1 0;
+  display: flex;
+  height: 28px;
+  border-radius: 7px;
+  overflow: hidden;
+  gap: 2px;
+}
+.ds-share-seg {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.ds-share-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #121318;
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ===========================
+ * 8. A/B COMPARISON & DIVERGING DELTA BARS (HQ / AdsOS)
+ * =========================== */
+.ds-compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ds-compare-box {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--ds-paper-soft);
+  border-left: 3px solid var(--ds-series, var(--ds-cat-1));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ds-compare-box.is-a { --ds-series: var(--ds-cat-1); }
+.ds-compare-box.is-b { --ds-series: var(--ds-accent); }
+
+.ds-delta-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ds-delta-row {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.ds-delta-axis {
+  position: relative;
+  height: 10px;
+  background: var(--ds-paper-soft);
+  border-radius: 4px;
+}
+.ds-delta-axis::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: 50%;
+  width: 1px;
+  background: var(--ds-rule-strong);
+}
+.ds-delta-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.ds-delta-num {
+  text-align: right;
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+}
+
+@container stage (max-width: 640px) {
+  .ds-compare-pair { grid-template-columns: minmax(0, 1fr); }
+  .ds-delta-row { grid-template-columns: 32% minmax(0, 1fr) 52px; font-size: 11px; }
+}

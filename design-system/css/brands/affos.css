@@ -1,0 +1,32 @@
+/* AUTO-GENERATED from tokens.json (SynergyOne Studio DS v2.2.0) — DO NOT EDIT DIRECTLY. Run: npm run build */
+/* Brand Preset: SynergyOne AffOS (AffOS) · Hue ~41° */
+
+:root[data-brand='affos'] {
+  --ds-desk: #f5f6f8;
+  --ds-paper: #ffffff;
+  --ds-paper-soft: #f7f8fa;
+  --ds-paper-tint: #eef0f5;
+  --ds-accent: #825d0d;
+  --ds-accent-deep: #825d0d;
+  --ds-accent-soft: #fdf6e7;
+  --ds-accent-line: #efd69f;
+  --ds-action-bg: #443618;
+  --ds-action-fg: #ffffff;
+  --ds-action-hover: #664f1f;
+  --ds-glow: radial-gradient(ellipse 56% 56% at 96% 0%, #fbedd0ed, transparent), radial-gradient(ellipse 46% 48% at 4% 105%, #f5f7de, transparent), radial-gradient(ellipse 34% 40% at 98% 106%, #f6e9e4, transparent);
+}
+
+:root[data-brand='affos'][data-theme='dark'] {
+  --ds-desk: #101117;
+  --ds-paper: #1b1d25;
+  --ds-paper-soft: #222530;
+  --ds-paper-tint: #2a2d3a;
+  --ds-accent: #f9d68b;
+  --ds-accent-deep: #fce6b6;
+  --ds-accent-soft: #503f1b;
+  --ds-accent-line: #b98e31;
+  --ds-action-bg: #fcecca;
+  --ds-action-fg: #2e2410;
+  --ds-action-hover: #f9e0a9;
+  --ds-glow: radial-gradient(ellipse 60% 62% at 94% 0%, #584419, transparent), radial-gradient(ellipse 52% 46% at 2% 102%, #3c3f1c, transparent);
+}

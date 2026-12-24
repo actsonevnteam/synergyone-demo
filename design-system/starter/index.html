@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi" data-brand="pro" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tổng quan · SynergyOne Starter</title>
+  <link rel="stylesheet" href="../css/fonts.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/tokens.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/pro.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/hq.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/adsos.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/crm.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/hros.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/affos.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/livos.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/brands/skyinventory.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/reset.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/shell.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/components.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/charts.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/calendar.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/patterns.css?v=2.2.0" />
+  <link rel="stylesheet" href="../css/agent.css?v=2.2.0" />
+  <style>
+    /* Tiny domain-only layout helpers for starter demo (no overrides of Studio tokens/shell) */
+    .st-two-col { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--ds-space); align-items: start; }
+    .st-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--ds-rule); }
+    .st-row:first-child { border-top: 0; padding-top: 0; }
+    .st-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .st-search-list { display: flex; flex-direction: column; gap: 4px; max-height: 360px; overflow: auto; }
+    .st-search-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; border-radius: var(--ds-radius-item); text-align: left; font-size: 13px; }
+    .st-search-item:hover { background: var(--ds-hover); }
+    @container stage (max-width: 860px) { .st-two-col { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 555px) { .st-form-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div id="app" class="ds-app">
+    <!-- HEADER BAR -->
+    <header class="ds-topbar" role="banner">
+      <div class="ds-brand">
+        <button id="menuBtn" type="button" class="ds-menu-btn" aria-expanded="false" aria-controls="sidebarNav" aria-label="Mở menu" title="Mở menu"></button>
+        <button id="wordmarkBtn" type="button" class="ds-wordmark" title="SynergyOne Starter">
+          <img id="brandLogo" class="ds-wordmark-logo" src="../assets/marks/apps/pro.svg" alt="" />
+          <span class="ds-wordmark-name">SynergyOne</span>
+          <span id="appBadge" class="ds-app-badge">Starter</span>
+        </button>
+        <button id="foldBtn" type="button" class="ds-fold-btn" aria-expanded="true" aria-label="Thu gọn thanh bên" title="Thu gọn thanh bên">
+          <span class="ds-fold-icon" aria-hidden="true"></span>
+          <img id="foldLogo" class="ds-fold-logo" src="../assets/marks/apps/pro.svg" alt="" />
+        </button>
+      </div>
+
+      <button id="finderBtn" type="button" class="ds-finder" aria-label="Tìm kiếm">
+        <span id="finderChip" class="ds-finder-chip">Tổng quan</span>
+        <span id="finderSearchIcon" class="ds-finder-icon" aria-hidden="true"></span>
+        <span id="finderPlaceholder" class="ds-finder-placeholder">Tìm trang, công việc, cài đặt…</span>
+        <kbd class="ds-finder-kbd">⌘ K</kbd>
+        <span id="finderGoIcon" class="ds-finder-go" aria-hidden="true"></span>
+      </button>
+
+      <!-- STRICTLY 4 UTILITY TOOLS -->
+      <div class="ds-utilities" data-studio-utilities="4">
+        <div class="ds-notif-wrap">
+          <button id="bellBtn" type="button" class="ds-tool-btn ds-bell" aria-expanded="false" aria-controls="notifPanel" aria-label="Thông báo" title="Thông báo"></button>
+          <div id="notifPanel" class="ds-notif-panel" role="dialog" aria-label="Thông báo" tabindex="-1" hidden></div>
+        </div>
+        <button id="langBtn" type="button" class="ds-tool-btn ds-lang-btn" aria-label="Ngôn ngữ" title="Ngôn ngữ">VI</button>
+        <button id="themeBtn" type="button" class="ds-tool-btn ds-theme" aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối"></button>
+        <button id="agentBtn" type="button" class="ds-agent-btn" aria-expanded="false" aria-label="AI Agent · Trợ lý AI" title="AI Agent · Trợ lý AI">
+          <img id="agentMascot" class="ds-mascot" src="../assets/mascot/mr-one.png" alt="" data-motion="idle" />
+          <span class="ds-agent-btn-label">AI Agent</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE SCRIM -->
+    <div id="drawerScrim" class="ds-scrim" aria-hidden="true"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebarNav" class="ds-sidebar" aria-label="Điều hướng chính">
+      <nav id="navScroll" class="ds-nav-scroll"></nav>
+      <nav id="navSystem" class="ds-nav-system" aria-label="Hệ thống"></nav>
+      <button id="userBtn" type="button" class="ds-user-btn">
+        <span class="ds-avatar" aria-hidden="true">MA</span>
+        <span class="ds-user-info">
+          <span class="ds-user-name">Minh Anh</span>
+          <span id="userRoleText" class="ds-user-role">Lead · Studio 2.2</span>
+        </span>
+        <span id="userChevron" class="ds-user-chevron" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT STAGE -->
+    <main id="mainStage" class="ds-main" tabindex="-1">
+      <div id="stageContent" class="ds-stage"></div>
+    </main>
+
+    <!-- AI AGENT PANEL (Side Docked >=1440 / Overlay <1440 / Fullscreen) -->
+    <section id="mrPanel" class="ds-agent-panel is-side" role="dialog" aria-label="AI Agent" hidden></section>
+
+    <!-- STATUS FOOTER (30px 3-Col) -->
+    <footer class="ds-footer" role="contentinfo">
+      <div class="ds-footer-start">
+        <span class="ds-status-dot" aria-hidden="true"></span>
+        <span id="footMode">Cục bộ</span>
+        <span aria-hidden="true">·</span>
+        <button id="footSampleBtn" type="button" class="ds-footer-btn">Dữ liệu mẫu</button>
+        <span class="ds-foot-wide" aria-hidden="true">·</span>
+        <span class="ds-foot-wide">GMT+7</span>
+      </div>
+      <div class="ds-footer-copy">Copyright © 2026 ActsOne Vietnam Co., Ltd. All rights reserved.</div>
+      <div class="ds-footer-end">
+        <span id="footSaveWrap" class="ds-foot-wide" style="display:inline-flex;align-items:center;gap:4px"></span>
+        <span class="ds-foot-wide" aria-hidden="true">·</span>
+        <span>v2.2.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- NATIVE DIALOGS (showModal) -->
+  <dialog id="searchDialog" class="ds-dialog" aria-labelledby="searchDialogTitle"></dialog>
+  <dialog id="guideDialog" class="ds-dialog ds-dialog--wide" aria-labelledby="guideDialogTitle"></dialog>
+  <dialog id="createDialog" class="ds-dialog" aria-labelledby="createDialogTitle"></dialog>
+
+  <!-- SINGLE BOTTOM-CENTER TOAST -->
+  <div id="toastSlot" aria-live="polite"></div>
+
+  <script src="../showcase/tokens-data.js?v=2.2.0"></script>
+  <script src="./app.js?v=2.2.0"></script>
+</body>
+</html>

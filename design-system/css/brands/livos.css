@@ -1,0 +1,32 @@
+/* AUTO-GENERATED from tokens.json (SynergyOne Studio DS v2.2.0) — DO NOT EDIT DIRECTLY. Run: npm run build */
+/* Brand Preset: SynergyOne LivOS (LivOS) · Hue ~320° */
+
+:root[data-brand='livos'] {
+  --ds-desk: #f5f6f8;
+  --ds-paper: #ffffff;
+  --ds-paper-soft: #f7f8fa;
+  --ds-paper-tint: #eef0f5;
+  --ds-accent: #be1385;
+  --ds-accent-deep: #9e106e;
+  --ds-accent-soft: #fde7f6;
+  --ds-accent-line: #ef9fd4;
+  --ds-action-bg: #441835;
+  --ds-action-fg: #ffffff;
+  --ds-action-hover: #6d2154;
+  --ds-glow: radial-gradient(ellipse 56% 56% at 96% 0%, #fbd0eded, transparent), radial-gradient(ellipse 46% 48% at 4% 105%, #f7dee5, transparent), radial-gradient(ellipse 34% 40% at 98% 106%, #f5e4f6, transparent);
+}
+
+:root[data-brand='livos'][data-theme='dark'] {
+  --ds-desk: #101117;
+  --ds-paper: #1b1d25;
+  --ds-paper-soft: #222530;
+  --ds-paper-tint: #2a2d3a;
+  --ds-accent: #f98bd4;
+  --ds-accent-deep: #fcb6e4;
+  --ds-accent-soft: #501b3e;
+  --ds-accent-line: #b9318c;
+  --ds-action-bg: #fccaeb;
+  --ds-action-fg: #2e1024;
+  --ds-action-hover: #f9a9df;
+  --ds-glow: radial-gradient(ellipse 60% 62% at 94% 0%, #581943, transparent), radial-gradient(ellipse 52% 46% at 2% 102%, #3f1c26, transparent);
+}

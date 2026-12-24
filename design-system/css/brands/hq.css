@@ -1,0 +1,32 @@
+/* AUTO-GENERATED from tokens.json (SynergyOne Studio DS v2.2.0) — DO NOT EDIT DIRECTLY. Run: npm run build */
+/* Brand Preset: SynergyOne HQ (HQ) · Hue ~18° */
+
+:root[data-brand='hq'] {
+  --ds-desk: #f7f7f6;
+  --ds-paper: #ffffff;
+  --ds-paper-soft: #f7f8fa;
+  --ds-paper-tint: #eef0f5;
+  --ds-accent: #bf430d;
+  --ds-accent-deep: #a53609;
+  --ds-accent-soft: #fff0e6;
+  --ds-accent-line: #f1af8d;
+  --ds-action-bg: #302523;
+  --ds-action-fg: #ffffff;
+  --ds-action-hover: #553229;
+  --ds-glow: radial-gradient(ellipse 57% 55% at 98% 0%, #ffdfc6ed, transparent), radial-gradient(ellipse 42% 45% at 2% 103%, #deecfa, transparent), radial-gradient(ellipse 34% 44% at 100% 117%, #ebf0cf, transparent);
+}
+
+:root[data-brand='hq'][data-theme='dark'] {
+  --ds-desk: #151618;
+  --ds-paper: #202124;
+  --ds-paper-soft: #292a2c;
+  --ds-paper-tint: #303135;
+  --ds-accent: #ff9e62;
+  --ds-accent-deep: #ffc29c;
+  --ds-accent-soft: #462d23;
+  --ds-accent-line: #975731;
+  --ds-action-bg: #fff0e5;
+  --ds-action-fg: #121318;
+  --ds-action-hover: #ffd6bf;
+  --ds-glow: radial-gradient(ellipse 57% 56% at 95% 0%, #502b1d, transparent), radial-gradient(ellipse 55% 48% at 1% 103%, #122c45, transparent), radial-gradient(ellipse 38% 42% at 100% 118%, #2d381a, transparent);
+}

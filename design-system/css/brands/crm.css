@@ -1,0 +1,32 @@
+/* AUTO-GENERATED from tokens.json (SynergyOne Studio DS v2.2.0) — DO NOT EDIT DIRECTLY. Run: npm run build */
+/* Brand Preset: SynergyOne CRM (CRM) · Hue ~265° */
+
+:root[data-brand='crm'] {
+  --ds-desk: #f5f6f8;
+  --ds-paper: #ffffff;
+  --ds-paper-soft: #f6f5f9;
+  --ds-paper-tint: #efeff5;
+  --ds-accent: #7843c4;
+  --ds-accent-deep: #6435a8;
+  --ds-accent-soft: #f0eafa;
+  --ds-accent-line: #c3a6ef;
+  --ds-action-bg: #2f2046;
+  --ds-action-fg: #ffffff;
+  --ds-action-hover: #47306a;
+  --ds-glow: radial-gradient(ellipse 57% 62% at 96% 0%, #e4dbfe, transparent 95%), radial-gradient(ellipse 42% 44% at 10% 108%, #ebe5fc, transparent);
+}
+
+:root[data-brand='crm'][data-theme='dark'] {
+  --ds-desk: #111117;
+  --ds-paper: #1d1d26;
+  --ds-paper-soft: #282833;
+  --ds-paper-tint: #30303d;
+  --ds-accent: #ba96ff;
+  --ds-accent-deep: #d6bbff;
+  --ds-accent-soft: #382950;
+  --ds-accent-line: #7455a8;
+  --ds-action-bg: #e9dcff;
+  --ds-action-fg: #221535;
+  --ds-action-hover: #d3bcf6;
+  --ds-glow: radial-gradient(ellipse 57% 62% at 96% 0%, #34284d, transparent 95%), radial-gradient(ellipse 42% 44% at 10% 108%, #29233f, transparent);
+}

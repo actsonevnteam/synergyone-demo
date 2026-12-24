@@ -1,0 +1,32 @@
+/* AUTO-GENERATED from tokens.json (SynergyOne Studio DS v2.2.0) — DO NOT EDIT DIRECTLY. Run: npm run build */
+/* Brand Preset: SynergyOne HROS (HROS) · Hue ~195° */
+
+:root[data-brand='hros'] {
+  --ds-desk: #f5f6f8;
+  --ds-paper: #ffffff;
+  --ds-paper-soft: #f7f8fa;
+  --ds-paper-tint: #eef0f5;
+  --ds-accent: #0e6f90;
+  --ds-accent-deep: #0d6887;
+  --ds-accent-soft: #e7f8fd;
+  --ds-accent-line: #9fdbef;
+  --ds-action-bg: #183944;
+  --ds-action-fg: #ffffff;
+  --ds-action-hover: #215a6d;
+  --ds-glow: radial-gradient(ellipse 56% 56% at 96% 0%, #d0f0fbed, transparent), radial-gradient(ellipse 46% 48% at 4% 105%, #dee7f7, transparent), radial-gradient(ellipse 34% 40% at 98% 106%, #e4f6f3, transparent);
+}
+
+:root[data-brand='hros'][data-theme='dark'] {
+  --ds-desk: #101117;
+  --ds-paper: #1b1d25;
+  --ds-paper-soft: #222530;
+  --ds-paper-tint: #2a2d3a;
+  --ds-accent: #8bddf9;
+  --ds-accent-deep: #b6eafc;
+  --ds-accent-soft: #1b4350;
+  --ds-accent-line: #3197b9;
+  --ds-action-bg: #caeffc;
+  --ds-action-fg: #10262e;
+  --ds-action-hover: #a9e5f9;
+  --ds-glow: radial-gradient(ellipse 60% 62% at 94% 0%, #194858, transparent), radial-gradient(ellipse 52% 46% at 2% 102%, #1c293f, transparent);
+}
