@@ -1,6 +1,6 @@
 /* The trial copy of HQ: the real pages on recorded sample answers. Nothing is sent anywhere. */
 ;(() => {
-  const AT = Date.parse('2026-12-24T11:13:06.802Z'), born = Date.now(), Real = Date
+  const AT = Date.parse('2026-12-24T19:47:14.410Z'), born = Date.now(), Real = Date
   // The answers belong to one day, so the clock starts there.
   const now = () => AT + (Real.now() - born)
   window.Date = class extends Real {
