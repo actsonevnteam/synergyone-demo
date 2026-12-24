@@ -1,6 +1,6 @@
 /* The trial copy of HQ: the real pages on recorded sample answers. Nothing is sent or saved anywhere. */
 ;(() => {
-  const AT = Date.parse('2026-12-23T21:53:21.898Z'), born = Date.now(), Real = Date
+  const AT = Date.parse('2026-12-24T05:31:32.210Z'), born = Date.now(), Real = Date
   // The answers belong to one day, so the clock starts there.
   const now = () => AT + (Real.now() - born)
   window.Date = class extends Real {
@@ -41,6 +41,8 @@ const nameOf = (path) => {
       if (p === '/session/end') return reply({})
       // Opening a promotion checks it as it stands. That answer was recorded, a changed one was not.
       if (p === '/promos/check') { const b = JSON.parse(body || '{}'), got = b.ops?.length ? null : await mine(nameOf('/promos/check?id=' + b.id)); if (got) return reply(got) }
+      // The same for a number of Control Center: what it does today was recorded, another value was not.
+      if (p === '/settings/preview') { const v = Object.entries(JSON.parse(body || '{}').values || {}), got = v.length === 1 && (await mine(nameOf('/settings/preview?name=' + v[0][0]))); if (got && JSON.stringify(got.__value) === JSON.stringify(v[0][1])) return reply(got) }
       return no('save')
     }
     if (p === '/me') { const me = await mine(nameOf('/me')); return me ? reply({ ...me, prefs: prefs() }) : reply({}, 503) }
