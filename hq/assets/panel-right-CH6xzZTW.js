@@ -1,1 +1,0 @@
-import{c as e}from"./index-DFmii9gE.js";const c={name:"clock-3",size:24,node:[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M12 6v6h4",key:"135r8i"}]]};c.node;const n=e(c),t={name:"panel-right",size:24,node:[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2",key:"afitv7"}],["path",{d:"M15 3v18",key:"14nvp0"}]]};t.node;const o=e(t);export{n as C,o as P};
