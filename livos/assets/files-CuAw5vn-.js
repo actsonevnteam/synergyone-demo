@@ -1,0 +1,2 @@
+function a(t,c,n="application/json"){const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([c],{type:n})),e.download=t,e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),2e3)}function r(t,c){const n=e=>{let o=String(e);return typeof e=="string"&&/^\s*[=+@-]/.test(e)&&(o="'"+o),'"'+o.replaceAll('"','""')+'"'};a(t+".csv","\uFEFF"+c.map(e=>e.map(n).join(",")).join(`\r
+`),"text/csv;charset=utf-8")}export{r as c,a as d};
