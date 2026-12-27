@@ -1,0 +1,1 @@
+import{c as t}from"./index-CQMfgvKJ.js";const e={name:"panel-right",size:24,node:[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2",key:"afitv7"}],["path",{d:"M15 3v18",key:"14nvp0"}]]};e.node;const n=t(e);export{n as P};
