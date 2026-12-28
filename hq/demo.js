@@ -159,8 +159,56 @@ const nameOf = (path) => {
     if (p === '/gifts') return reply({ day, items: [], target: null, usual: { rate: 40, reserve: 10 } })
     if (p === '/launches/ready') return reply({ day, items: [] })
   }
+  // Read-only view derived from this trial's existing published target-year snapshots.
+  // The API in the server build remains the sole authority for approvals and write access.
+  async function trialExchange(ask) {
+    const month = ask.get('month') || '2026-12'
+    const tab = ask.get('tab')
+    const me = await mine(nameOf('/me'))
+    const allowed = ['control','goals','campaign','work','budget','promo','calendar','sales','dashboard','inventory','compare','inbox','ledger','syndication','focus']
+    if (!allowed.includes(tab) || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return no('none',400)
+    const can = (page, code, action = 'view', team) => me?.permits?.some(p =>
+      p.tab === page && p.actions.includes(action) && (p.brands.includes('*') || p.brands.includes(code)) &&
+      (!team || p.teams.includes('*') || p.teams.includes(team)))
+    if (tab === 'control' && !can(tab,'','admin')) return no('none',403)
+    const allRecords = [...(await all()).values()].filter(r => !r.hidden)
+    const brands = allRecords.filter(r => r.kind === 'brand').map(r => r.data.code).filter(code => code && can(tab,code)).sort()
+    const brand = ask.get('brand') || brands[0] || 'BBIA'
+    if (!brands.includes(brand)) return no('none',403)
+    const shops = allRecords.filter(r => r.kind === 'shop' && r.brands?.includes(brand)).map(r => ({id:r.id, name:r.data.name}))
+    const fileName = {2026:'1a4r6581412gv2',2027:'1uuegw818xo305'}[month.slice(0,4)]
+    const figures = ['goals','budget','dashboard','sales','ledger','compare'].includes(tab)
+    const book = figures && who()==='NV-0001' && fileName ? await mine(fileName) : null
+    const match = r => r.brand === brand && !r.channel && r.month === Number(month.slice(5))
+    const targets = (book?.cells || []).filter(match)
+    const actuals = (book?.actual?.cells || []).filter(match)
+    const cutoff = book?.actual?.upto || '2026-12-24'
+    const metrics = []
+    const show = figures && can('goals',brand)
+    const items = []
+    // The second release of this 2026 snapshot changed only channel revenue.
+    // All four team targets belong to the initial release.
+    const version = book?.versions?.at(-1)?.no
+    if (show && book && version) for (const metric of ['ad_gmv','ad_spend','live_gmv','live_hours']) {
+      const rows = targets.filter(r => r.metric===metric)
+      for (const row of rows.filter(t=>t.type || !rows.some(r=>r.type))) {
+        const type = row.type || ''
+        const team = row.team
+        if (!can('goals',brand,'view',team)) continue
+        const seen = book.acks?.find(a => a.team===team && a.no>=version)
+        const actual = actuals.find(r => r.metric===metric && r.type===type)?.value ?? null
+        metrics.push({metric,brand,team,type,value:row.value,actual,closed:actual,minute:false,
+          targetVersion:'T'+version,ack:seen ? [seen.by, seen.at] : null,at:null,allocation:null})
+      }
+    }
+    const net = tab==='goals' && can('sales',brand) ? actuals.find(r => r.metric==='revenue' && !r.team && !r.type)?.value ?? null : null
+    return reply({brand,brands,month,shops,cutoff,net,items,metrics,plans:[],periods:[],
+      canWrite:false,canSetDuration:false,canClose:false})
+  }
   async function answer(method, path, body) {
     const [p, q = ''] = path.split('?'), ask = new URLSearchParams(q)
+    if (method === 'GET' && p === '/exchange') return trialExchange(ask)
+    if (method === 'GET' && p === '/assets/suggestions') return reply({ items: [], loose: [] })
     if (method !== 'GET') {
       if (p === '/me/prefs') { const v = JSON.parse(body || '{}').changes || {}; box.set('prefs', { ...box.get('prefs'), ...Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x.value])) }); return reply({ prefs: prefs() }) }
       if (p.startsWith('/session/as/')) { const id = p.split('/').pop(); if (!people.includes(id)) return no('who'); box.set('person', id); return reply({}) }

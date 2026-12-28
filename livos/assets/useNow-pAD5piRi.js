@@ -1,0 +1,1 @@
+import{r as e}from"./index-CYrcFRLh.js";function a(t=1e3){const[r,n]=e.useState(Date.now);return e.useEffect(()=>{const o=setInterval(()=>n(Date.now()),t);return()=>clearInterval(o)},[t]),r}export{a as u};
